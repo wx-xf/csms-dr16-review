@@ -1,0 +1,20 @@
+Sun Dec 27 10:57:00 SEAST 2026
+9242705f0066783525a392112b44d2d89ee39e36
+?? tests/smoke/test_dr_se16.py
+2026-12-27 03:57:03,607 INFO [httpx] HTTP Request: POST http://test/api/auth/login "HTTP/1.1 200 OK"
+2026-12-27 03:57:03,693 INFO [httpx] HTTP Request: POST http://test/api/auth/register "HTTP/1.1 201 Created"
+2026-12-27 03:57:03,708 INFO [httpx] HTTP Request: POST http://test/api/wallet/topup "HTTP/1.1 200 OK"
+2026-12-27 03:57:03,735 INFO [httpx] HTTP Request: POST http://test/api/wallet/webhook "HTTP/1.1 200 OK"
+2026-12-27 03:57:03,765 INFO [httpx] HTTP Request: POST http://test/api/admin/stations "HTTP/1.1 201 Created"
+2026-12-27 03:57:03,789 INFO [httpx] HTTP Request: POST http://test/api/admin/stations/15/chargers "HTTP/1.1 201 Created"
+2026-12-27 03:57:03,820 INFO [httpx] HTTP Request: POST http://test/api/reservations "HTTP/1.1 201 Created"
+2026-12-27 03:57:03,838 INFO [httpx] HTTP Request: GET http://test/api/admin/overview "HTTP/1.1 200 OK"
+2026-12-27 03:57:03,856 INFO [httpx] HTTP Request: GET http://test/api/reservations/me "HTTP/1.1 200 OK"
+2026-12-27 03:57:03,865 INFO [httpx] HTTP Request: GET http://test/api/admin/overview "HTTP/1.1 200 OK"
+2026-12-27 03:57:03,930 INFO [httpx] HTTP Request: POST http://test/api/auth/register "HTTP/1.1 201 Created"
+2026-12-27 03:57:03,936 INFO [httpx] HTTP Request: POST http://test/api/reservations "HTTP/1.1 500 Internal Server Error"
+FAIL | DR-01 doanh thu khi vắng mặt | status=no_show, mất cọc 40000, doanh thu tăng 0
+FAIL | DR-02 tên toàn khoảng trắng | mong 422, thực tế 201
+FAIL | DR-03 thời gian cực biên | mong 422, thực tế 500
+TỔNG: 0/3 PASS
+exit=1
