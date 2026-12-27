@@ -22,6 +22,21 @@ async def attach_own_booking(db, session, account, now):
         await db.flush()
 
 
+async def continue_own_booking(db, charger, ended, now):
+    """Lịch kế tiếp là của chính tài xế: chốt phiên cũ (BRL04) rồi mở phiên mới theo lịch đó."""
+    if ended.reason != "handover":
+        return
+    booked = await queries.reservations.list_booked_by_charger(db, ended.charger_id)
+    own = next((r for r in booked if r.user_id == ended.user_id
+                and r.start_time == ended.end_time and r.start_time <= now < r.end_time), None)
+    if own:
+        await queries.sessions.create_session(
+            db, ended.charger_id, own.start_time, user_id=ended.user_id,
+            price_per_hour=own.price_per_hour, reservation_id=own.id)
+        charger.status = "charging"
+        await db.flush()
+
+
 async def synchronize(db):
     """Resolve overdue events before changing funds or bookings."""
     await acquire(db)
@@ -33,6 +48,7 @@ async def synchronize(db):
         if now >= cutoff:
             charger = await queries.chargers.get_charger(db, session.charger_id, for_update=True)
             await settle_session(db, charger, session, cutoff)
+            await continue_own_booking(db, charger, session, now)
     for reserved in await queries.reservations.list_expired_booked(db, now, for_update=True):
         active = await queries.sessions.get_active_by_charger(db, reserved.charger_id)
         if not active or active.reservation_id != reserved.id:
