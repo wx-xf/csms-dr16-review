@@ -10,7 +10,7 @@ from ..core.config import settings
 from ..db import queries, transaction
 from ..deps import CurrentUser, DbSession
 from ..schemas import PaymentOut, TopUpIn
-from ..services.ticker import synchronize
+from ..services.synchronization import synchronize
 
 router = APIRouter(prefix="/api/wallet", tags=["wallet"])
 rewards = APIRouter(prefix="/api/rewards", tags=["rewards"])

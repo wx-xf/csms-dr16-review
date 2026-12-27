@@ -10,7 +10,8 @@ from ..db import queries, transaction
 from ..models import Charger
 from .pricing import money
 from .refund import FORCED_REFUND
-from .session_service import settle_session
+from .settlement import settle_session
+from .synchronization import synchronize
 
 
 async def reconcile_charger(db: AsyncSession, charger: Charger) -> Charger:
@@ -27,7 +28,6 @@ async def set_offline(db: AsyncSession, charger_id: int, reason: str) -> tuple[C
 
     Trả về ``(charger, số phiên bị ngắt, số lịch đặt được hoàn cọc)``.
     """
-    from .ticker import synchronize
     await synchronize(db)
     charger = await queries.chargers.get_charger(db, charger_id, for_update=True)
     if charger is None:
@@ -71,7 +71,6 @@ async def set_offline(db: AsyncSession, charger_id: int, reason: str) -> tuple[C
 
 async def set_available(db: AsyncSession, charger_id: int, reason: str) -> Charger:
     """Mở lại trụ (available) và đồng bộ trạng thái theo phiên sạc thực tế."""
-    from .ticker import synchronize
     await synchronize(db)
     charger = await queries.chargers.get_charger(db, charger_id, for_update=True)
     if charger is None:

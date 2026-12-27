@@ -21,7 +21,7 @@ from ..schemas import (
 )
 from ..services import charger_service, station_service
 from ..services.pricing import money
-from ..services.ticker import synchronize
+from ..services.synchronization import synchronize
 
 operations = APIRouter(prefix="/api", tags=["admin"])
 router = APIRouter(prefix="/api/admin", tags=["admin"])

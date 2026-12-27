@@ -12,7 +12,10 @@ from ..db import queries, transaction
 from ..models import Reservation, User
 from .pricing import compute_amount, ensure_utc, money
 from .refund import compute_cancel_refund
+from .charger_service import reconcile_charger
 from .session_service import get_price_per_hour
+from .settlement import committed_cost
+from .synchronization import synchronize
 
 
 def format_vnd(amount: Decimal) -> str:
@@ -27,7 +30,6 @@ async def create_reservation(
     end_time: datetime,
 ) -> tuple[Reservation, Decimal]:
     """Tạo lịch đặt trước, tính và trừ tiền cọc ngay khi đặt."""
-    from .ticker import synchronize
     await synchronize(db)
     start = ensure_utc(start_time)
     end = ensure_utc(end_time)
@@ -81,7 +83,6 @@ async def create_reservation(
     locked_user = await queries.users.get_user(db, user.id, for_update=True)
     if locked_user is None:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Không tìm thấy tài khoản.")
-    from .session_service import committed_cost
     held = await committed_cost(db, locked_user, now)
     available = max(Decimal(0), locked_user.balance - held)
     if available < deposit:
@@ -113,7 +114,6 @@ async def cancel_reservation(
     db: AsyncSession, user: User, reservation_id: int
 ) -> tuple[Reservation, Decimal]:
     """Huỷ lịch đặt trước và hoàn cọc theo Strategy Pattern (100% hoặc 50%)."""
-    from .ticker import synchronize
     await synchronize(db)
     preview = await queries.reservations.get_reservation(db, reservation_id)
     if preview is None or preview.user_id != user.id:
@@ -159,7 +159,6 @@ async def cancel_reservation(
         reservation.status = "cancelled"
 
         if charger is not None:
-            from .charger_service import reconcile_charger
 
             await reconcile_charger(db, charger)
 

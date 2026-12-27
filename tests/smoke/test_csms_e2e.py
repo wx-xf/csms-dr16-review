@@ -297,7 +297,7 @@ async def main():
         with ExitStack() as stack:
             settlements = []
             stack.callback(subscribe_to_settlements(settlements.append))
-            for module in ("session_service", "reservation_service", "ticker", "charger_service", "station_service"):
+            for module in ("session_service", "reservation_service", "settlement", "synchronization", "charger_service", "station_service"):
                 stack.enter_context(patch("app.services." + module + ".datetime", Clock))
             async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
                 await exercise(client, factory, settlements)
