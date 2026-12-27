@@ -55,7 +55,12 @@ async def list_all_payments_with_details(
 
 async def sum_revenue(db: AsyncSession) -> Decimal:
     total = await db.scalar(select(func.coalesce(func.sum(ChargingSession.total_amount), 0)))
-    return Decimal(total or 0)
+    # Cọc bị giữ lại: vắng mặt (toàn bộ) hoặc hủy muộn (phần không hoàn).
+    kept = await db.scalar(
+        select(func.coalesce(func.sum(Reservation.deposit_amount - Reservation.refund_amount), 0))
+        .where(Reservation.status.in_(("cancelled", "no_show")))
+    )
+    return Decimal(total or 0) + Decimal(kept or 0)
 
 
 def record(db, account, kind, amount, **links):
