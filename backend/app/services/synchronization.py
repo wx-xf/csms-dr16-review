@@ -6,12 +6,29 @@ from ..db.queries.coordination import acquire
 from .settlement import limit, settle_session
 
 
+async def attach_own_booking(db, session, account, now):
+    """Đến giờ lịch của chính mình khi đang sạc: gắn lịch vào phiên để cấn cọc."""
+    if session.reservation_id is not None:
+        return
+    booked = await queries.reservations.list_booked_by_charger(db, session.charger_id)
+    own = min(
+        (r for r in booked
+         if r.user_id == session.user_id and session.start_time < r.start_time <= now),
+        key=lambda r: r.start_time, default=None,
+    )
+    # Chỉ gắn nếu phiên còn đủ nguồn chi trả để kéo tới giờ hẹn.
+    if own and (await limit(db, session, account))[0] >= own.start_time:
+        session.reservation_id = own.id
+        await db.flush()
+
+
 async def synchronize(db):
     """Resolve overdue events before changing funds or bookings."""
     await acquire(db)
     now = datetime.now(timezone.utc)
     for session in await queries.sessions.list_charging(db):
         account = await queries.users.get_user(db, session.user_id)
+        await attach_own_booking(db, session, account, now)
         cutoff, _ = await limit(db, session, account)
         if now >= cutoff:
             charger = await queries.chargers.get_charger(db, session.charger_id, for_update=True)

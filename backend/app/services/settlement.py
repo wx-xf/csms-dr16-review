@@ -21,7 +21,14 @@ async def limit(db, session, account):
     # Bound timestamps to the representable calendar for unusually low rates.
     seconds = min(seconds, (datetime.max.replace(tzinfo=timezone.utc) - session.start_time).days * 86400)
     cutoff = session.start_time + timedelta(seconds=float(seconds))
-    upcoming = await queries.reservations.get_next_booked(db, session.charger_id, session.start_time)
+    # Lịch của chính tài xế không phải bàn giao: phiên chưa gắn lịch sẽ nhận lịch đó.
+    booked = await queries.reservations.list_booked_by_charger(db, session.charger_id)
+    upcoming = min(
+        (r for r in booked
+         if r.start_time > session.start_time and r.id != session.reservation_id
+         and not (session.reservation_id is None and r.user_id == session.user_id)),
+        key=lambda r: r.start_time, default=None,
+    )
     if upcoming and upcoming.start_time <= cutoff:
         return upcoming.start_time, "handover"
     return cutoff, "funds"
