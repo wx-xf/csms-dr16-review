@@ -1,8 +1,8 @@
-from datetime import datetime
+from datetime import datetime, timezone
 from decimal import Decimal
 from typing import Annotated, Literal
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, computed_field, StringConstraints
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, computed_field, StringConstraints, field_validator
 
 ChargerStatus = Literal["available", "charging", "offline"]
 
@@ -92,6 +92,15 @@ class ReservationCreateIn(BaseModel):
     charger_id: int = Field(strict=True, gt=0, le=2**63 - 1)
     start_time: AwareDatetime
     end_time: AwareDatetime
+
+    @field_validator("start_time", "end_time")
+    @classmethod
+    def within_utc_range(cls, value: datetime) -> datetime:
+        try:
+            value.astimezone(timezone.utc)
+        except OverflowError:
+            raise ValueError("Thời gian nằm ngoài phạm vi hỗ trợ.") from None
+        return value
 
 
 class ReservationOut(BaseModel):
