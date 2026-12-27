@@ -1,8 +1,8 @@
 from datetime import datetime
 from decimal import Decimal
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, computed_field
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, computed_field, StringConstraints
 
 ChargerStatus = Literal["available", "charging", "offline"]
 
@@ -26,7 +26,7 @@ class AuthResponse(BaseModel):
 
 
 class RegisterIn(BaseModel):
-    username: str = Field(min_length=3, max_length=100)
+    username: Annotated[str, StringConstraints(strip_whitespace=True, min_length=3, max_length=100)]
     password: str = Field(min_length=6, max_length=128)
 
 
