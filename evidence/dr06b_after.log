@@ -1,0 +1,19 @@
+Sun Dec 27 20:43:54 SEAST 2026
+2e1be72ad5220a47a7efcd596d80945ec7f64558
+2026-12-27 13:43:55,662 INFO [httpx] HTTP Request: POST http://test/api/auth/login "HTTP/1.1 200 OK"
+2026-12-27 13:43:55,730 INFO [httpx] HTTP Request: POST http://test/api/auth/register "HTTP/1.1 201 Created"
+2026-12-27 13:43:55,741 INFO [httpx] HTTP Request: POST http://test/api/wallet/topup "HTTP/1.1 200 OK"
+2026-12-27 13:43:55,758 INFO [httpx] HTTP Request: POST http://test/api/wallet/webhook "HTTP/1.1 200 OK"
+2026-12-27 13:43:55,787 INFO [httpx] HTTP Request: POST http://test/api/admin/stations "HTTP/1.1 201 Created"
+2026-12-27 13:43:55,809 INFO [httpx] HTTP Request: POST http://test/api/admin/stations/24/chargers "HTTP/1.1 201 Created"
+2026-12-27 13:43:55,833 INFO [httpx] HTTP Request: POST http://test/api/reservations "HTTP/1.1 201 Created"
+2026-12-27 13:43:55,848 INFO [httpx] HTTP Request: POST http://test/api/reservations "HTTP/1.1 201 Created"
+2026-12-27 13:43:55,870 INFO [httpx] HTTP Request: POST http://test/api/sessions/start "HTTP/1.1 201 Created"
+2026-12-27 13:43:55,895 INFO [app.services.session_events] session_settled session_id=6 charger_id=48 reason=handover ended_at=2026-12-27T13:43:54.877003+00:00
+2026-12-27 13:43:55,910 INFO [httpx] HTTP Request: GET http://test/api/sessions/me "HTTP/1.1 200 OK"
+2026-12-27 13:43:55,917 INFO [httpx] HTTP Request: GET http://test/api/reservations/me "HTTP/1.1 200 OK"
+2026-12-27 13:43:55,933 INFO [app.services.session_events] session_settled session_id=7 charger_id=48 reason=manual ended_at=2026-12-27T13:43:55.925364+00:00
+2026-12-27 13:43:55,937 INFO [httpx] HTTP Request: POST http://test/api/sessions/7/stop "HTTP/1.1 200 OK"
+PASS | hai lịch liên tiếp | phiên đang sạc=1, lịch 1=closed, lịch 2=booked
+PASS | cọc lịch 2 cấn vào phí | phí=11.0, hoàn=39989.0
+exit=0
