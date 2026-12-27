@@ -1,0 +1,145 @@
+Sun Dec 27 19:23:37 SEAST 2026
+FIX=0c17841674889d8ea33fc3a84f42958f51fa0de8
+.........................
+----------------------------------------------------------------------
+Ran 25 tests in 8.901s
+
+OK
+unit_exit=0
+2026-12-27 12:23:49,897 INFO [httpx] HTTP Request: POST http://test/api/auth/login "HTTP/1.1 200 OK"
+2026-12-27 12:23:49,964 INFO [httpx] HTTP Request: POST http://test/api/auth/login "HTTP/1.1 200 OK"
+2026-12-27 12:23:50,032 INFO [httpx] HTTP Request: POST http://test/api/auth/register "HTTP/1.1 201 Created"
+2026-12-27 12:23:50,102 INFO [httpx] HTTP Request: POST http://test/api/auth/register "HTTP/1.1 201 Created"
+2026-12-27 12:23:50,112 INFO [httpx] HTTP Request: POST http://test/api/wallet/topup "HTTP/1.1 200 OK"
+2026-12-27 12:23:50,130 INFO [httpx] HTTP Request: POST http://test/api/wallet/webhook "HTTP/1.1 200 OK"
+2026-12-27 12:23:50,144 INFO [httpx] HTTP Request: GET http://test/api/stations "HTTP/1.1 200 OK"
+2026-12-27 12:23:50,155 INFO [httpx] HTTP Request: GET http://test/api/stations/2 "HTTP/1.1 200 OK"
+2026-12-27 12:23:50,161 INFO [httpx] HTTP Request: POST http://test/api/sessions/start "HTTP/1.1 401 Unauthorized"
+2026-12-27 12:23:50,177 INFO [httpx] HTTP Request: POST http://test/api/sessions/start "HTTP/1.1 402 Payment Required"
+2026-12-27 12:23:50,192 INFO [httpx] HTTP Request: POST http://test/api/reservations "HTTP/1.1 402 Payment Required"
+2026-12-27 12:23:50,196 INFO [httpx] HTTP Request: POST http://test/api/wallet/topup "HTTP/1.1 422 Unprocessable Entity"
+2026-12-27 12:23:50,199 INFO [httpx] HTTP Request: POST http://test/api/wallet/topup "HTTP/1.1 422 Unprocessable Entity"
+2026-12-27 12:23:50,204 INFO [httpx] HTTP Request: POST http://test/api/wallet/topup "HTTP/1.1 422 Unprocessable Entity"
+2026-12-27 12:23:50,207 INFO [httpx] HTTP Request: POST http://test/api/wallet/topup "HTTP/1.1 422 Unprocessable Entity"
+2026-12-27 12:23:50,210 INFO [httpx] HTTP Request: POST http://test/api/wallet/topup "HTTP/1.1 422 Unprocessable Entity"
+2026-12-27 12:23:50,214 INFO [httpx] HTTP Request: POST http://test/api/wallet/topup "HTTP/1.1 422 Unprocessable Entity"
+2026-12-27 12:23:50,215 INFO [httpx] HTTP Request: GET http://test/api/stations/2/route?lat=abc&lon=105 "HTTP/1.1 422 Unprocessable Entity"
+2026-12-27 12:23:50,222 INFO [httpx] HTTP Request: GET http://test/api/sessions/999999 "HTTP/1.1 404 Not Found"
+2026-12-27 12:23:50,226 INFO [httpx] HTTP Request: GET http://test/api/sessions/999999999999999999999999 "HTTP/1.1 422 Unprocessable Entity"
+2026-12-27 12:23:50,231 INFO [httpx] HTTP Request: POST http://test/api/reservations "HTTP/1.1 422 Unprocessable Entity"
+2026-12-27 12:23:50,240 INFO [httpx] HTTP Request: POST http://test/api/reservations "HTTP/1.1 400 Bad Request"
+2026-12-27 12:23:50,246 INFO [httpx] HTTP Request: POST http://test/api/reservations "HTTP/1.1 400 Bad Request"
+2026-12-27 12:23:50,254 INFO [httpx] HTTP Request: POST http://test/api/reservations "HTTP/1.1 400 Bad Request"
+2026-12-27 12:23:50,257 INFO [httpx] HTTP Request: GET http://test/api/auth/me "HTTP/1.1 200 OK"
+2026-12-27 12:23:50,260 INFO [httpx] HTTP Request: GET http://test/api/auth/me "HTTP/1.1 200 OK"
+2026-12-27 12:23:50,289 INFO [httpx] HTTP Request: POST http://test/api/reservations "HTTP/1.1 201 Created"
+2026-12-27 12:23:50,299 INFO [httpx] HTTP Request: POST http://test/api/reservations "HTTP/1.1 409 Conflict"
+2026-12-27 12:23:50,304 INFO [httpx] HTTP Request: GET http://test/api/auth/me "HTTP/1.1 200 OK"
+2026-12-27 12:23:50,307 INFO [httpx] HTTP Request: GET http://test/api/auth/me "HTTP/1.1 200 OK"
+2026-12-27 12:23:50,318 INFO [httpx] HTTP Request: POST http://test/api/reservations/1/cancel "HTTP/1.1 404 Not Found"
+2026-12-27 12:23:50,327 INFO [httpx] HTTP Request: POST http://test/api/reservations "HTTP/1.1 409 Conflict"
+2026-12-27 12:23:50,353 INFO [httpx] HTTP Request: POST http://test/api/reservations "HTTP/1.1 201 Created"
+2026-12-27 12:23:50,377 INFO [httpx] HTTP Request: POST http://test/api/reservations/2/cancel "HTTP/1.1 200 OK"
+2026-12-27 12:23:50,408 INFO [httpx] HTTP Request: POST http://test/api/reservations/1/cancel "HTTP/1.1 200 OK"
+2026-12-27 12:23:50,416 INFO [httpx] HTTP Request: POST http://test/api/reservations/1/cancel "HTTP/1.1 200 OK"
+2026-12-27 12:23:50,420 INFO [httpx] HTTP Request: GET http://test/api/auth/me "HTTP/1.1 200 OK"
+2026-12-27 12:23:50,423 INFO [httpx] HTTP Request: GET http://test/api/auth/me "HTTP/1.1 200 OK"
+2026-12-27 12:23:50,442 INFO [httpx] HTTP Request: POST http://test/api/reservations "HTTP/1.1 201 Created"
+2026-12-27 12:23:50,464 INFO [httpx] HTTP Request: POST http://test/api/reservations/3/cancel "HTTP/1.1 200 OK"
+2026-12-27 12:23:50,488 INFO [httpx] HTTP Request: POST http://test/api/sessions/start "HTTP/1.1 201 Created"
+2026-12-27 12:23:50,491 INFO [httpx] HTTP Request: POST http://test/api/sessions/start "HTTP/1.1 409 Conflict"
+2026-12-27 12:23:50,495 INFO [httpx] HTTP Request: GET http://test/api/sessions/1 "HTTP/1.1 404 Not Found"
+2026-12-27 12:23:50,504 INFO [httpx] HTTP Request: GET http://test/api/sessions/me "HTTP/1.1 200 OK"
+2026-12-27 12:23:50,512 INFO [httpx] HTTP Request: POST http://test/api/sessions/1/stop "HTTP/1.1 403 Forbidden"
+2026-12-27 12:23:50,526 INFO [app.services.session_events] session_settled session_id=1 charger_id=4 reason=manual ended_at=2030-01-01T09:01:00+00:00
+2026-12-27 12:23:50,528 INFO [httpx] HTTP Request: POST http://test/api/sessions/1/stop "HTTP/1.1 200 OK"
+2026-12-27 12:23:50,545 INFO [httpx] HTTP Request: POST http://test/api/sessions/start "HTTP/1.1 201 Created"
+2026-12-27 12:23:50,547 INFO [httpx] HTTP Request: POST http://test/api/sessions/start "HTTP/1.1 409 Conflict"
+2026-12-27 12:23:50,559 INFO [app.services.session_events] session_settled session_id=2 charger_id=4 reason=manual ended_at=2030-01-01T09:01:00+00:00
+2026-12-27 12:23:50,561 INFO [httpx] HTTP Request: POST http://test/api/sessions/2/stop "HTTP/1.1 200 OK"
+2026-12-27 12:23:50,576 INFO [httpx] HTTP Request: POST http://test/api/reservations "HTTP/1.1 201 Created"
+2026-12-27 12:23:50,590 INFO [httpx] HTTP Request: POST http://test/api/sessions/start "HTTP/1.1 201 Created"
+2026-12-27 12:23:50,600 INFO [app.services.session_events] session_settled session_id=3 charger_id=4 reason=handover ended_at=2030-01-01T10:01:00+00:00
+2026-12-27 12:23:50,609 INFO [httpx] HTTP Request: POST http://test/api/sessions/3/stop "HTTP/1.1 200 OK"
+2026-12-27 12:23:50,616 INFO [httpx] HTTP Request: POST http://test/api/sessions/start "HTTP/1.1 409 Conflict"
+2026-12-27 12:23:50,624 INFO [httpx] HTTP Request: GET http://test/api/stations/2 "HTTP/1.1 200 OK"
+2026-12-27 12:23:50,629 INFO [httpx] HTTP Request: GET http://test/api/stations/2 "HTTP/1.1 200 OK"
+2026-12-27 12:23:50,644 INFO [httpx] HTTP Request: GET http://test/api/reservations/me "HTTP/1.1 200 OK"
+2026-12-27 12:23:50,676 INFO [httpx] HTTP Request: POST http://test/api/reservations "HTTP/1.1 201 Created"
+2026-12-27 12:23:50,696 INFO [httpx] HTTP Request: POST http://test/api/reservations "HTTP/1.1 201 Created"
+2026-12-27 12:23:50,714 INFO [httpx] HTTP Request: POST http://test/api/sessions/start "HTTP/1.1 201 Created"
+2026-12-27 12:23:50,728 INFO [app.services.session_events] session_settled session_id=4 charger_id=4 reason=handover ended_at=2030-01-01T14:31:03+00:00
+2026-12-27 12:23:50,740 INFO [httpx] HTTP Request: POST http://test/api/sessions/4/stop "HTTP/1.1 200 OK"
+2026-12-27 12:23:50,751 INFO [httpx] HTTP Request: POST http://test/api/wallet/topup "HTTP/1.1 200 OK"
+2026-12-27 12:23:50,753 INFO [httpx] HTTP Request: POST http://test/api/wallet/webhook "HTTP/1.1 403 Forbidden"
+2026-12-27 12:23:50,756 INFO [httpx] HTTP Request: GET http://test/api/auth/me "HTTP/1.1 200 OK"
+2026-12-27 12:23:50,758 INFO [httpx] HTTP Request: POST http://test/api/wallet/webhook "HTTP/1.1 403 Forbidden"
+2026-12-27 12:23:50,768 INFO [httpx] HTTP Request: POST http://test/api/wallet/webhook "HTTP/1.1 200 OK"
+2026-12-27 12:23:50,774 INFO [httpx] HTTP Request: POST http://test/api/wallet/webhook "HTTP/1.1 200 OK"
+2026-12-27 12:23:50,780 INFO [httpx] HTTP Request: GET http://test/api/auth/me "HTTP/1.1 200 OK"
+2026-12-27 12:23:50,805 INFO [httpx] HTTP Request: POST http://test/api/sessions/start "HTTP/1.1 201 Created"
+2026-12-27 12:23:50,820 INFO [app.services.session_events] session_settled session_id=5 charger_id=4 reason=funds ended_at=2030-01-02T01:31:06+00:00
+2026-12-27 12:23:50,830 INFO [httpx] HTTP Request: POST http://test/api/sessions/5/stop "HTTP/1.1 200 OK"
+2026-12-27 12:23:50,833 INFO [httpx] HTTP Request: GET http://test/api/auth/me "HTTP/1.1 200 OK"
+2026-12-27 12:23:50,842 INFO [httpx] HTTP Request: POST http://test/api/sessions/5/stop "HTTP/1.1 200 OK"
+2026-12-27 12:23:50,857 INFO [httpx] HTTP Request: POST http://test/api/sessions/start "HTTP/1.1 201 Created"
+2026-12-27 12:23:50,869 INFO [app.services.session_events] session_settled session_id=6 charger_id=4 reason=funds ended_at=2030-01-02T03:31:06+00:00
+2026-12-27 12:23:50,877 INFO [httpx] HTTP Request: POST http://test/api/sessions/6/stop "HTTP/1.1 200 OK"
+2026-12-27 12:23:50,881 INFO [httpx] HTTP Request: GET http://test/api/rewards/me "HTTP/1.1 200 OK"
+2026-12-27 12:23:50,899 INFO [httpx] HTTP Request: POST http://test/api/sessions/start "HTTP/1.1 201 Created"
+2026-12-27 12:23:50,917 INFO [app.services.session_events] session_settled session_id=7 charger_id=4 reason=manual ended_at=2030-01-02T11:31:08+00:00
+2026-12-27 12:23:50,920 INFO [httpx] HTTP Request: POST http://test/api/sessions/7/stop "HTTP/1.1 200 OK"
+2026-12-27 12:23:50,922 INFO [httpx] HTTP Request: GET http://test/api/rewards/me "HTTP/1.1 200 OK"
+2026-12-27 12:23:50,927 INFO [httpx] HTTP Request: GET http://test/api/auth/me "HTTP/1.1 200 OK"
+2026-12-27 12:23:50,941 INFO [httpx] HTTP Request: POST http://test/api/reservations "HTTP/1.1 201 Created"
+2026-12-27 12:23:50,944 INFO [httpx] HTTP Request: GET http://test/api/auth/me "HTTP/1.1 200 OK"
+2026-12-27 12:23:50,960 INFO [httpx] HTTP Request: POST http://test/api/sessions/start "HTTP/1.1 201 Created"
+2026-12-27 12:23:50,982 INFO [app.services.session_events] session_settled session_id=8 charger_id=4 reason=manual ended_at=2030-01-02T14:01:08+00:00
+2026-12-27 12:23:50,987 INFO [httpx] HTTP Request: POST http://test/api/sessions/8/stop "HTTP/1.1 200 OK"
+2026-12-27 12:23:50,991 INFO [httpx] HTTP Request: POST http://test/api/sessions/8/stop "HTTP/1.1 200 OK"
+2026-12-27 12:23:50,995 INFO [httpx] HTTP Request: GET http://test/api/auth/me "HTTP/1.1 200 OK"
+2026-12-27 12:23:50,997 INFO [httpx] HTTP Request: GET http://test/api/rewards/me "HTTP/1.1 200 OK"
+2026-12-27 12:23:51,002 INFO [httpx] HTTP Request: GET http://test/api/auth/me "HTTP/1.1 200 OK"
+2026-12-27 12:23:51,005 INFO [httpx] HTTP Request: GET http://test/api/rewards/me "HTTP/1.1 200 OK"
+2026-12-27 12:23:51,019 INFO [httpx] HTTP Request: POST http://test/api/reservations "HTTP/1.1 201 Created"
+2026-12-27 12:23:51,033 INFO [httpx] HTTP Request: POST http://test/api/reservations "HTTP/1.1 201 Created"
+2026-12-27 12:23:51,047 INFO [httpx] HTTP Request: POST http://test/api/reservations "HTTP/1.1 201 Created"
+2026-12-27 12:23:51,063 INFO [httpx] HTTP Request: POST http://test/api/sessions/start "HTTP/1.1 201 Created"
+2026-12-27 12:23:51,102 INFO [app.services.session_events] session_settled session_id=9 charger_id=4 reason=fault ended_at=2030-01-02T15:51:08+00:00
+2026-12-27 12:23:51,109 INFO [httpx] HTTP Request: POST http://test/api/admin/chargers/4/status "HTTP/1.1 200 OK"
+2026-12-27 12:23:51,119 INFO [httpx] HTTP Request: POST http://test/api/admin/chargers/4/status "HTTP/1.1 200 OK"
+2026-12-27 12:23:51,128 INFO [httpx] HTTP Request: POST http://test/api/sessions/9/stop "HTTP/1.1 200 OK"
+2026-12-27 12:23:51,131 INFO [httpx] HTTP Request: GET http://test/api/auth/me "HTTP/1.1 200 OK"
+2026-12-27 12:23:51,134 INFO [httpx] HTTP Request: GET http://test/api/rewards/me "HTTP/1.1 200 OK"
+2026-12-27 12:23:51,140 INFO [httpx] HTTP Request: POST http://test/api/sessions/start "HTTP/1.1 409 Conflict"
+2026-12-27 12:23:51,155 INFO [httpx] HTTP Request: PATCH http://test/api/chargers/4 "HTTP/1.1 200 OK"
+2026-12-27 12:23:51,161 INFO [httpx] HTTP Request: GET http://test/api/wallet/payments "HTTP/1.1 200 OK"
+2026-12-27 12:23:51,163 INFO [httpx] HTTP Request: GET http://test/api/auth/me "HTTP/1.1 200 OK"
+2026-12-27 12:23:51,168 INFO [httpx] HTTP Request: GET http://test/api/wallet/payments "HTTP/1.1 200 OK"
+2026-12-27 12:23:51,171 INFO [httpx] HTTP Request: GET http://test/api/auth/me "HTTP/1.1 200 OK"
+2026-12-27 12:23:51,175 INFO [httpx] HTTP Request: GET http://test/api/wallet/payments "HTTP/1.1 200 OK"
+2026-12-27 12:23:51,178 INFO [httpx] HTTP Request: GET http://test/api/auth/me "HTTP/1.1 200 OK"
+2026-12-27 12:23:51,185 INFO [httpx] HTTP Request: GET http://test/api/admin/payments "HTTP/1.1 200 OK"
+2026-12-27 12:23:51,190 INFO [httpx] HTTP Request: GET http://test/api/sessions/me "HTTP/1.1 200 OK"
+2026-12-27 12:23:51,198 INFO [httpx] HTTP Request: POST http://test/api/admin/stations "HTTP/1.1 201 Created"
+2026-12-27 12:23:51,213 INFO [httpx] HTTP Request: POST http://test/api/admin/stations/15/chargers "HTTP/1.1 201 Created"
+2026-12-27 12:23:51,225 INFO [httpx] HTTP Request: POST http://test/api/admin/stations/15/chargers "HTTP/1.1 201 Created"
+2026-12-27 12:23:51,241 INFO [httpx] HTTP Request: PUT http://test/api/admin/chargers/39 "HTTP/1.1 200 OK"
+2026-12-27 12:23:51,242 INFO [httpx] HTTP Request: PUT http://test/api/admin/chargers/40 "HTTP/1.1 409 Conflict"
+2026-12-27 12:23:51,254 INFO [httpx] HTTP Request: POST http://test/api/reservations "HTTP/1.1 201 Created"
+2026-12-27 12:23:51,264 INFO [httpx] HTTP Request: PUT http://test/api/admin/stations/15 "HTTP/1.1 200 OK"
+2026-12-27 12:23:51,282 INFO [httpx] HTTP Request: POST http://test/api/sessions/start "HTTP/1.1 201 Created"
+2026-12-27 12:23:51,304 INFO [app.services.session_events] session_settled session_id=10 charger_id=39 reason=manual ended_at=2030-01-02T17:51:08+00:00
+2026-12-27 12:23:51,307 INFO [httpx] HTTP Request: POST http://test/api/sessions/10/stop "HTTP/1.1 200 OK"
+2026-12-27 12:23:51,311 INFO [httpx] HTTP Request: GET http://test/api/sessions/10 "HTTP/1.1 200 OK"
+2026-12-27 12:23:51,323 INFO [httpx] HTTP Request: DELETE http://test/api/admin/chargers/39 "HTTP/1.1 409 Conflict"
+Schema guard OK: missing sessions.processed_at rejected
+Seed OK: only admin and demo accounts, idempotent
+TC01, TC02, TC06: station, login, funding, booking limits
+TC03–05, TC07, TC17: concurrency, adjacency, both cancellation rates, ownership
+TC08–10: short gap, exact cutoff, overtime, no-show
+TC11–14: bonus-only, multiple milestones, duplicate settlement and webhook
+TC15–16: incident, full restoration and reopening
+Admin concurrency and reservation price snapshot OK
+Observer OK: 10 committed settlements, no duplicates
+e2e_exit=0

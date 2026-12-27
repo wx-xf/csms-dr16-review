@@ -1,0 +1,16 @@
+Sun Dec 27 19:22:14 SEAST 2026
+9242705f0066783525a392112b44d2d89ee39e36
+2026-12-27 12:22:16,082 INFO [httpx] HTTP Request: POST http://test/api/auth/login "HTTP/1.1 200 OK"
+2026-12-27 12:22:16,149 INFO [httpx] HTTP Request: POST http://test/api/auth/register "HTTP/1.1 201 Created"
+2026-12-27 12:22:16,160 INFO [httpx] HTTP Request: POST http://test/api/wallet/topup "HTTP/1.1 200 OK"
+2026-12-27 12:22:16,176 INFO [httpx] HTTP Request: POST http://test/api/wallet/webhook "HTTP/1.1 200 OK"
+2026-12-27 12:22:16,201 INFO [httpx] HTTP Request: POST http://test/api/admin/stations "HTTP/1.1 201 Created"
+2026-12-27 12:22:16,220 INFO [httpx] HTTP Request: POST http://test/api/admin/stations/15/chargers "HTTP/1.1 201 Created"
+2026-12-27 12:22:16,245 INFO [httpx] HTTP Request: POST http://test/api/reservations "HTTP/1.1 201 Created"
+2026-12-27 12:22:16,263 INFO [httpx] HTTP Request: POST http://test/api/sessions/start "HTTP/1.1 201 Created"
+2026-12-27 12:22:16,278 INFO [app.services.session_events] session_settled session_id=1 charger_id=39 reason=handover ended_at=2026-12-27T12:22:15.266689+00:00
+2026-12-27 12:22:16,284 INFO [httpx] HTTP Request: GET http://test/api/sessions/1 "HTTP/1.1 200 OK"
+2026-12-27 12:22:16,300 INFO [httpx] HTTP Request: GET http://test/api/reservations/me "HTTP/1.1 200 OK"
+FAIL | đến giờ hẹn của chính mình | phiên=completed, lý do=handover
+HỆ QUẢ | nếu không bấm sạc lại: lịch=no_show, hoàn=0.0
+exit=1
